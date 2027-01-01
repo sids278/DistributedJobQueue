@@ -7,7 +7,8 @@ Last updated: 2026-10-26
 This workspace currently contains two related but separate pieces:
 
 1. An in-memory job repository, read-through cache, and SQL-job experiment in `Jobs/`.
-2. A Redis-backed distributed queue implementation under `_reference/`.
+2. A Redis-backed distributed queue implementation in `queue/`, with
+   its CLI in `cmd/jobqueue/`.
 
 The root program in `main.go` currently demonstrates the first piece. It does
 not start or use the Redis queue.
@@ -62,12 +63,9 @@ repositories, consider exporting or removing that method.
 ## Distributed queue status
 
 The README describes an at-least-once Redis Streams queue with workers,
-retries, backoff, and a dead-letter queue. The queue code and CLI visible in
-this workspace are under
-[`_reference/queue/`](./_reference/queue/) and
-[`_reference/cmd/jobqueue/`](./_reference/cmd/jobqueue/), rather than at the
-root paths shown in the README's layout. The root `main.go` does not wire these
-components to `Jobs` yet.
+retries, backoff, and a dead-letter queue. The queue code is in
+[`queue/`](./queue/) and its CLI in [`cmd/jobqueue/`](./cmd/jobqueue/). The root
+`main.go` does not wire these components to `Jobs` yet.
 
 ## Tests and build
 
@@ -97,6 +95,5 @@ integration testing requires a reachable Redis server.
    driver before implementing actual query execution.
 4. Decide how scheduled jobs are represented and triggerable before adding a
    scheduler.
-5. If the Redis queue is part of the active application, move or wire its
-   packages into the application path and update the README layout and entry
-   point accordingly.
+5. If the Redis queue is part of the active application, wire it to `Jobs` and
+   the root entry point.
