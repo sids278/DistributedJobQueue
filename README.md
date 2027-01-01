@@ -4,6 +4,10 @@ An at-least-once distributed job queue in Go, backed by Redis Streams, with
 exponential-backoff retries and a dead-letter topic. Run as many worker
 processes as you like, on any machines that can reach Redis.
 
+**[Try the live demo](https://sids278.github.io/HostedPortfolio/queue/)**: crash a
+worker and watch the queue recover. It runs this Go code in your browser with the
+in-memory broker. To run it locally, use `make demo-serve`.
+
 ## How it works
 
 ```
@@ -89,4 +93,6 @@ queue/backoff.go  exponential backoff with jitter
 queue/redis.go    Redis Streams broker
 queue/memory.go   in-process broker for tests and local dev
 cmd/jobqueue      CLI: worker, enqueue, dlq list/replay
+internal/sim      runs workers and reports each step, for the demo
+cmd/demo, web     browser demo (WebAssembly)
 ```

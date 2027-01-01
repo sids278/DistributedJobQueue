@@ -1,2 +1,4 @@
 /bin/
 /jobqueue
+/web/demo.wasm
+/web/wasm_exec.js

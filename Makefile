@@ -3,7 +3,7 @@
 LDFLAGS ?= -linkmode=external
 REDIS_ADDR ?= localhost:6379
 
-.PHONY: build test test-redis redis-up redis-down
+.PHONY: build test test-redis redis-up redis-down demo demo-serve
 
 build:
 	go build -ldflags=$(LDFLAGS) -o bin/jobqueue ./cmd/jobqueue
@@ -19,3 +19,11 @@ redis-up:
 
 redis-down:
 	docker compose down
+
+# wasm_exec.js moved from misc/wasm to lib/wasm in Go 1.24.
+demo:
+	GOOS=js GOARCH=wasm go build -ldflags="-s -w" -o web/demo.wasm ./cmd/demo
+	cp "$$(find "$$(go env GOROOT)/misc/wasm" "$$(go env GOROOT)/lib/wasm" -name wasm_exec.js 2>/dev/null | head -1)" web/wasm_exec.js
+
+demo-serve: demo
+	python3 -m http.server 8080 --bind 127.0.0.1 --directory web

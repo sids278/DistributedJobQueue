@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job queue, live | Siddharth Sharma</title>
+<meta name="description" content="Watch a Go job queue retry failures, recover work from crashed workers and replay dead jobs, running in your browser.">
+<meta name="theme-color" content="#2740d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23ffd23f' d='M0 0h8v8H0z'/%3E%3Cpath fill='%230d1033' d='M1 1h6v1H1zM1 3h6v1H1zM1 5h3v1H1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="wasm_exec.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Job queue, live</h1>
+  <p>My Go job queue, running in your browser. Add jobs, crash a worker while it's busy, and watch the queue recover.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Controls">
+    <button class="btn" data-add="good" disabled>Add good job</button>
+    <button class="btn" data-add="flaky" disabled>Add flaky job</button>
+    <button class="btn" data-add="failing" disabled>Add failing job</button>
+    <button class="btn alt" id="add-worker" disabled>Add worker</button>
+    <p id="hint">Loading the queue…</p>
+  </section>
+
+  <dl class="totals">
+    <div><dt>Added</dt><dd id="t-added">0</dd></div>
+    <div><dt>Completed</dt><dd id="t-done">0</dd></div>
+    <div><dt>Retries</dt><dd id="t-retries">0</dd></div>
+    <div><dt>Reclaimed</dt><dd id="t-reclaimed">0</dd></div>
+    <div><dt>Replayed</dt><dd id="t-replayed">0</dd></div>
+  </dl>
+
+  <div class="board">
+    <section><h2>Ready <span id="n-ready">0</span></h2><ul id="ready" data-empty="Nothing waiting"></ul></section>
+    <section><h2>Running <span id="n-running">0</span></h2><ul id="workers" data-empty="No workers. Add one to keep going."></ul></section>
+    <section><h2>Retry <span id="n-retry">0</span></h2><ul id="retry" data-empty="No retries due"></ul></section>
+    <section><h2>Done <span id="n-done">0</span></h2><ul id="done" data-empty="Nothing finished yet"></ul></section>
+    <section><h2>Dead <span id="n-dead">0</span></h2><ul id="dead" data-empty="No dead jobs"></ul></section>
+  </div>
+
+  <section class="log">
+    <h2>What just happened</h2>
+    <ol id="log"></ol>
+  </section>
+  <p id="status" class="sr" role="status"></p>
+</main>
+
+<footer>
+  <p><strong>What's real here:</strong> the workers, retries, leases and dead-letter handling are the project's own Go code. Jobs are simulated, and this page keeps them in memory, so it doesn't show Redis or several machines. <a href="https://github.com/sids278/DistributedJobQueue">The repo</a> has the Redis version.</p>
+  <p><a href="https://sids278.github.io/HostedPortfolio/">Back to my portfolio</a></p>
+</footer>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <h2 id="d-title"></h2>
+  <p id="d-state"></p>
+  <ol id="d-history"></ol>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+</body>
+</html>
